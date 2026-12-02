@@ -1,0 +1,8 @@
+{
+  "_source": "Tableau 'Current Models' du skill claude-api (cache du 2026-10-06) + règles de cache de shared/prompt-caching.md. Page officielle à jour : https://platform.claude.com/docs/en/about-claude/pricing",
+  "_unit": "dollars par million de tokens",
+  "_note": "Haiku 5.5 : tarif valable jusqu'à 100K tokens de prompt (0,50 / 2,50 au-delà, non géré). Lecture de cache Haiku = 0,1x l'entrée (déduit, non indiqué explicitement). Écriture de cache = 1,25x (5 min) et 2x (1 h) l'entrée.",
+  "claude-opus-5-5":   {"input": 4.00, "output": 20.00, "cache_write_5m": 5.00,  "cache_write_1h": 8.00, "cache_read": 0.20},
+  "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_write_5m": 2.50,  "cache_write_1h": 4.00, "cache_read": 0.20},
+  "claude-haiku-5-5":  {"input": 0.10, "output": 0.50,  "cache_write_5m": 0.125, "cache_write_1h": 0.20, "cache_read": 0.01}
+}

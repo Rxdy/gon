@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tache-triviale
+expected_outcome: |
+  Un simple changement de texte dans un commentaire. Aucun agent Opus n'est lancé, ni pour un plan ni pour une relecture. La session corrige directement et le dit en une ligne.

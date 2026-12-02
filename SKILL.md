@@ -11,9 +11,9 @@ La session (Sonnet) exécute. Opus coûte cher : il n'intervient qu'aux trois po
 
 **1. Plan.** Tâche touchant plus de trois fichiers, ou dont l'approche n'est pas évidente : avant de modifier quoi que ce soit, faire valider le plan par Opus.
 - Si `/advisor opus` est activé, c'est lui qui répond.
-- Sinon, lancer un agent avec `model: "opus"` en lui donnant le plan en 10 lignes maximum et en lui demandant ce qui est faux ou oublié.
+- Sinon, lancer l'agent `conseiller` (Opus) s'il existe, ou un agent avec `model: "opus"`, en lui donnant le plan en 10 lignes maximum.
 
-**2. Blocage.** Même erreur deux fois de suite, ou deux correctifs successifs qui échouent : s'arrêter, ne pas tenter un troisième essai. Donner à Opus l'erreur exacte, ce qui a été essayé et pourquoi ça a échoué. Il diagnostique, la session corrige.
+**2. Blocage.** Même erreur deux fois de suite, ou deux correctifs successifs qui échouent : s'arrêter, ne pas tenter un troisième essai. Donner à `conseiller` (ou à un agent Opus) l'erreur exacte, ce qui a été essayé et pourquoi ça a échoué. Il diagnostique, la session corrige.
 
 **3. Vérification finale.** Obligatoire avant de dire « terminé » si la tâche a modifié plus de deux fichiers ou de la logique. Lancer l'agent `relecteur` (Opus) s'il existe, sinon un agent avec `model: "opus"` et la consigne de chercher des défauts démontrables sans modifier de fichier. Corriger ce qu'il démontre avant de conclure.
 - Dépôt git : lui donner la commande du diff (`git diff`, `git diff <base>...HEAD`).
@@ -26,7 +26,10 @@ La session (Sonnet) exécute. Opus coûte cher : il n'intervient qu'aux trois po
 - Comprendre comment un module de plus de trois fichiers fonctionne : agent sur Sonnet (`Explore`).
 - Lire un journal ou une sortie de plus de 50 lignes (CI, docker, serveur) : agent sur Haiku qui rapporte les erreurs. Le diagnostic reste à la session.
 - Ne pas déléguer ce qui est court, ce qui demande de décider ou de modifier, ni un fichier déjà connu.
+- Actions mécaniques entièrement décrites (issues gh, étiquettes, commentaires dont le texte est fixé, lots de renommages) : agent `actions` (Haiku) s'il existe. Son brief contient le texte exact. Le mot « exécute » n'y figure que si l'utilisateur a demandé l'action ; sinon l'agent prépare, et la session confirme avant de publier à l'extérieur.
 - Plusieurs tâches indépendantes : les lancer en parallèle.
+
+Un sous-agent démarre sans aucun contexte : c'est ce qui le rend bon marché, et c'est pourquoi le brief doit tout contenir. Déléguer ne vaut que si le travail aurait pris plusieurs tours dans la session (chaque tour relit tout le contexte) ou aurait rempli le contexte de sorties inutiles. Une action isolée se fait directement.
 
 ## Règles de brief
 
