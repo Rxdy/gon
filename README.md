@@ -50,6 +50,16 @@ Claude Code supprime les anciens journaux après 30 jours par défaut. Pour comp
 
 Les cas de test sont dans `evals/` (une tâche à trois fichiers où Opus doit être appelé, une tâche triviale où il ne doit pas l'être).
 
+## Rappel de contexte (hook)
+
+Le modèle ne voit pas la taille de son contexte, donc une consigne seule ne suffit pas. `scripts/contexte_hook.py` est un hook `UserPromptSubmit` : il mesure le contexte dans le journal de session et, au-delà de 150 000 tokens (15 % d'une fenêtre de 1 M), ajoute un rappel : finir la tâche en cours, ne pas en ouvrir de nouvelle, proposer `/clear`. Un rappel par palier (puis tous les 100 000 tokens), le compteur repart après un `/clear`. Réglable avec `GON_SEUIL_TOKENS` et `GON_PAS_TOKENS`.
+
+```json
+{"hooks": {"UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 ~/.claude/skills/gon/scripts/contexte_hook.py", "timeout": 5}]}]}}
+```
+
+Tests : `python3 -m unittest discover -s tests`.
+
 ## Licence
 
 MIT
